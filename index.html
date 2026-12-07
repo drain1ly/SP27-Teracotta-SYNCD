@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYNCD | SP-27 Teracotta</title>
+<meta name="description" content="SYNCD, a music journal with a pet that grows with you. CS 4850 Senior Project, SP-27 Teracotta, Fall 2026, Kennesaw State University.">
+<link rel="icon" href="img/pet-excited.svg" type="image/svg+xml">
+<style>
+  :root {
+    --void: #0b141a;
+    --night: #12202A;
+    --surface: #1a2e3b;
+    --surface-2: #254154;
+    --border: rgba(255, 255, 255, 0.09);
+    --electric: #349CD2;
+    --glow: #67B5DD;
+    --text: #ffffff;
+    --muted: #C2CFED;
+    --faint: #8891B0;
+    --tera: #D0673E;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { height: 100%; }
+  body {
+    font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+    color: var(--text);
+    background:
+      radial-gradient(900px 600px at 78% 45%, rgba(52, 156, 210, 0.18), transparent 60%),
+      radial-gradient(700px 500px at 8% 0%, rgba(208, 103, 62, 0.10), transparent 60%),
+      linear-gradient(180deg, var(--night), var(--void));
+    min-height: 100vh;
+  }
+  .page {
+    max-width: 1240px;
+    margin: 0 auto;
+    min-height: 100vh;
+    padding: clamp(14px, 2.6vh, 28px) 28px clamp(12px, 2vh, 20px);
+    display: flex;
+    flex-direction: column;
+    gap: clamp(10px, 2.2vh, 22px);
+  }
+  header { display: flex; justify-content: space-between; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .pill {
+    display: inline-block;
+    background: var(--tera);
+    color: #fff;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 1.2px;
+    padding: 7px 16px;
+    border-radius: 999px;
+  }
+  .course { color: var(--muted); font-size: 14px; }
+  .course b { color: var(--text); font-weight: 600; }
+
+  main { flex: 1; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+  h1 {
+    font-size: clamp(54px, 9vh, 84px);
+    line-height: 1;
+    font-weight: 800;
+    letter-spacing: 1px;
+  }
+  h1 span { color: var(--glow); }
+  .tagline { font-size: clamp(18px, 2.6vh, 23px); color: var(--muted); margin-top: 6px; font-weight: 500; }
+  .about { color: var(--faint); font-size: 15px; line-height: 1.5; margin-top: clamp(8px, 1.6vh, 14px); max-width: 620px; }
+
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: clamp(12px, 2.4vh, 22px); }
+  .link {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+    border-radius: 16px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    transition: transform .15s ease, border-color .15s ease, background .15s ease;
+  }
+  .link:hover { transform: translateY(-2px); border-color: var(--glow); background: var(--surface-2); }
+  .link.primary { background: var(--electric); border-color: var(--electric); }
+  .link.primary:hover { background: #2d8cc0; }
+  .link svg { flex: none; width: 26px; height: 26px; }
+  .link strong { display: block; font-size: 15px; }
+  .link small { display: block; font-size: 12px; color: var(--muted); }
+  .link.primary small { color: #e6f4fc; }
+
+  .docs { margin-top: clamp(10px, 2vh, 18px); }
+  .docs h2 { font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--faint); margin-bottom: 8px; font-weight: 800; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; }
+  .chip {
+    font-size: 13px; font-weight: 600;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 7px 13px;
+    border-radius: 999px;
+    border: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+  }
+  .chip:hover { color: #fff; border-color: var(--glow); }
+
+  .showcase { position: relative; height: clamp(330px, 56vh, 520px); }
+  .glow {
+    position: absolute; inset: 8% 6% 4% 10%;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(52, 156, 210, 0.35), transparent 65%);
+    filter: blur(8px);
+  }
+  .phone {
+    position: absolute;
+    height: 92%;
+    aspect-ratio: 402 / 684;
+    border-radius: 26px;
+    border: 6px solid #05090c;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    background-size: cover;
+    background-position: top center;
+  }
+  .phone.one { left: 4%; top: 6%; background-image: url(img/app-week.jpg); transform: rotate(-5deg); opacity: 0.9; }
+  .phone.two { right: 6%; top: 0; background-image: url(img/app-pet.jpg); transform: rotate(3deg); }
+  .pet { position: absolute; width: 30%; left: 34%; bottom: -2%; filter: drop-shadow(0 16px 24px rgba(0, 0, 0, 0.5)); }
+
+  .team { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .member {
+    display: flex; align-items: center; gap: 12px;
+    padding: 10px 12px;
+    border-radius: 16px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+  }
+  .member img { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; border: 2px solid var(--glow); flex: none; }
+  .member strong { display: block; font-size: 15px; }
+  .member span { display: block; font-size: 12.5px; color: var(--muted); }
+  footer { display: flex; justify-content: space-between; color: var(--faint); font-size: 12px; gap: 12px; flex-wrap: wrap; }
+
+  @media (max-width: 900px) {
+    main { grid-template-columns: 1fr; }
+    .showcase { height: 380px; max-width: 460px; width: 100%; margin: 0 auto; }
+    .links { grid-template-columns: 1fr; }
+    .team { grid-template-columns: 1fr 1fr; }
+    .page { padding: 18px 16px; }
+  }
+  @media (max-width: 520px) {
+    .team { grid-template-columns: 1fr; }
+    header { flex-direction: column; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <span class="pill">SP-27 · TERACOTTA</span>
+    <p class="course"><b>CS 4850 Senior Project</b> · Section 01 · Fall 2026 · Kennesaw State University · Professor Sharon Perry</p>
+  </header>
+
+  <main>
+    <section>
+      <h1>SYNC<span>D</span></h1>
+      <p class="tagline">A music journal with a pet that grows with you.</p>
+      <p class="about">Each day you pick a song of the day from what you played on Spotify, tag your mood, and add a quick note. Your pet hatches, grows up, mirrors your mood, and wears headphones in the color of your top genre.</p>
+
+      <div class="links">
+        <a class="link primary" href="docs/SP27-Teracotta-SYNCD-FinalReport.pdf" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></svg>
+          <span><strong>Final Report</strong><small>PDF</small></span>
+        </a>
+        <a class="link" id="video-link" href="VIDEO_URL_HERE" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></svg>
+          <span><strong>Final Presentation</strong><small>Video on YouTube</small></span>
+        </a>
+        <a class="link" href="https://github.com/SSanjayyy/SP-27-Teracotta" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a12 12 0 0 0-3.8 23.4c.6.1.8-.3.8-.6v-2.2c-3.3.7-4-1.4-4-1.4-.6-1.4-1.4-1.8-1.4-1.8-1.1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.8-1.6-2.7-.3-5.5-1.3-5.5-5.9 0-1.3.5-2.4 1.2-3.2-.1-.3-.5-1.5.1-3.2 0 0 1-.3 3.3 1.2a11.5 11.5 0 0 1 6 0c2.3-1.5 3.3-1.2 3.3-1.2.6 1.7.2 2.9.1 3.2.8.8 1.2 1.9 1.2 3.2 0 4.6-2.8 5.6-5.5 5.9.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A12 12 0 0 0 12 .5z"/></svg>
+          <span><strong>Source Code</strong><small>GitHub</small></span>
+        </a>
+      </div>
+
+      <div class="docs">
+        <h2>Project documents (PDF)</h2>
+        <div class="chips">
+          <a class="chip" href="docs/SP27-Teracotta-SYNCD-ProjectPlan.pdf" target="_blank" rel="noopener">Project Plan</a>
+          <a class="chip" href="docs/SP27-Teracotta-SYNCD-Requirements.pdf" target="_blank" rel="noopener">Requirements</a>
+          <a class="chip" href="docs/SP27-Teracotta-SYNCD-Design.pdf" target="_blank" rel="noopener">Design</a>
+          <a class="chip" href="docs/SP27-Teracotta-SYNCD-Development.pdf" target="_blank" rel="noopener">Development</a>
+          <a class="chip" href="docs/SP27-Teracotta-SYNCD-STP-STR.pdf" target="_blank" rel="noopener">Test Plan and Report</a>
+          <a class="chip" href="docs/SP27-Teracotta-SYNCD-FinalPresentation.pdf" target="_blank" rel="noopener">Final Slides</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="showcase" aria-label="SYNCD app screens">
+      <div class="glow"></div>
+      <div class="phone one" role="img" aria-label="My Week screen"></div>
+      <div class="phone two" role="img" aria-label="Pet screen"></div>
+      <img class="pet" src="img/pet.svg" alt="The SYNCD pet, grown up, wearing headphones">
+    </section>
+  </main>
+
+  <section class="team" aria-label="Team">
+    <div class="member"><img src="img/maurice.jpg" alt="Maurice McKay"><div><strong>Maurice McKay</strong><span>Team Leader · Programming</span></div></div>
+    <div class="member"><img src="img/sanjay.jpg" alt="Sanjay Ravikumar"><div><strong>Sanjay Ravikumar</strong><span>Project Owner · Programming</span></div></div>
+    <div class="member"><img src="img/donalthea.jpg" alt="Donalthea Drysdale"><div><strong>Donalthea Drysdale</strong><span>UI Developer · Pet Art</span></div></div>
+    <div class="member"><img src="img/noor.jpg" alt="Noor Muhammad"><div><strong>Noor Muhammad</strong><span>Documentation</span></div></div>
+  </section>
+
+  <footer>
+    <span>SYNCD is a student project and is not affiliated with Spotify.</span>
+    <span>Pet artwork by Donalthea Drysdale</span>
+  </footer>
+</div>
+</body>
+</html>
